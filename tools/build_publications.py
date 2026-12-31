@@ -15,7 +15,7 @@ import requests
 # Settings
 # =========
 ORCID_ID = "0000-0001-5147-4589"
-OUT_HTML = Path(__file__).resolve().parents[1] / "site" / "publications.generated.html"
+OUT_HTML = Path(__file__).resolve().parents[1] / "publications.generated.html"
 USER_AGENT = "precam-publications/1.1"
 
 # Accepted papers without a DOI yet. An entry is skipped automatically once a
