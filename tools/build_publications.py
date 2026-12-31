@@ -259,6 +259,18 @@ def format_authors_html(csl_json: Dict[str, Any]) -> Optional[str]:
     return ", ".join(out) if out else None
 
 
+def online_date(w: Dict[str, Any], csl: Optional[Dict[str, Any]]) -> tuple:
+    """Date the paper went online. RSC and Elsevier deposit no day, so the date
+    the DOI was registered is used for them. Accepted papers come first."""
+    if w.get("in_press"):
+        return (9999, 12, 31)
+    for key in ("published-online", "created"):
+        parts = (((csl or {}).get(key) or {}).get("date-parts") or [[]])[0]
+        if len(parts) == 3:
+            return tuple(parts)
+    return (int(w.get("year") or 0), 0, 0)
+
+
 def add_in_press(works: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     known = {norm_title_for_dedup(w.get("title")) for w in works}
     extra = [dict(p, in_press=True) for p in IN_PRESS
@@ -287,7 +299,8 @@ def build_html(works: List[Dict[str, Any]]) -> str:
         entries.append((dict(w, title=(csl or {}).get("title") or w.get("title"),
                              orcid_title=w.get("title"),
                              year=str(issued[0][0] or w.get("year") or "")), csl))
-    entries.sort(key=lambda e: (-int(e[0]["year"] or 0), norm_title_for_dedup(e[0]["orcid_title"])))
+    # Newest first: by journal year, then by the date the paper went online.
+    entries.sort(key=lambda e: (int(e[0]["year"] or 0), online_date(*e)), reverse=True)
 
     for w, csl in entries:
         title = h_chem(w.get("title") or "(untitled)")
