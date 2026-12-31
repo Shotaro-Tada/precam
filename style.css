@@ -52,6 +52,12 @@ a:hover{
   gap: 6px;
 }
 
+.site-logo{
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
 .site-logo img{
   height: 64px;
   max-width: 260px;
@@ -402,6 +408,57 @@ details.abs summary:hover{
   border: none;
 }
 
+/* ===== Home: research map (inline SVG) ===== */
+.research-map{
+  width: min(1080px, calc(100vw - 48px));
+  margin: 24px 0 0 50%;
+  transform: translateX(-50%);
+}
+
+.research-map svg{
+  width: 100%;
+  height: auto;
+  display: block;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+}
+
+.research-map a{ text-decoration: none; }
+.network-edges{ pointer-events: none; }
+
+.map-hint{
+  font-size: 0.92rem;
+  color: var(--muted);
+  margin-bottom: 0;
+}
+.map-hint span{ display: none; }
+
+.map-edge{
+  fill: none;
+  stroke-width: 2;
+  stroke-opacity: 0.55;
+  stroke-linecap: round;
+  transition: stroke-opacity 0.15s;
+}
+
+.map-node{ transition: opacity 0.15s; }
+.research-map a .map-node{ cursor: pointer; }
+.research-map.is-active .map-edge{ stroke-opacity: 0.07; }
+.research-map.is-active .map-edge.is-on{ stroke-opacity: 1; stroke-width: 3; }
+.research-map.is-active .map-node{ opacity: 0.35; }
+.research-map.is-active .map-node.is-on{ opacity: 1; }
+
+/* Phones: keep the labels readable and let the map scroll sideways */
+@media (max-width: 768px){
+  .research-map{
+    width: auto;
+    margin: 18px 0 0;
+    transform: none;
+    overflow-x: auto;
+  }
+  .research-map svg{ width: 880px; }
+  .map-hint span{ display: inline; }
+}
+
 /* Research page images */
 section figure {
   margin: 1.5rem 0;
@@ -640,13 +697,13 @@ figure.group-photo figcaption {
 }
 
 .news-image{
-  flex: 0 0 160px;
+  flex: 0 0 260px;
 }
 
 .news-image img{
-  width: 160px;
+  width: 260px;
   height: auto;
-  max-height: 200px;
+  max-height: 325px;
   object-fit: cover;
   border-radius: 6px;
   display: block;
@@ -676,6 +733,38 @@ figure.group-photo figcaption {
     max-height: none;
   }
 }
+/* Talks and symposia: one line per event */
+.talk-list{
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+}
+
+.talk-list li{
+  display: flex;
+  gap: 18px;
+  margin: 0;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.talk-date{
+  flex: 0 0 76px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.talk-body strong{
+  font-weight: 600;
+  color: var(--text);
+}
+
+.talk-type{
+  display: block;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
 /* ===== Moment ===== */
 /* One moment = one image (a single photo, or a collage flattened at the
    asset stage). Aspect ratio is fixed upstream, never forced here.        */
